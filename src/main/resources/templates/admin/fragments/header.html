@@ -1,0 +1,30 @@
+<!-- header.html -->
+<div th:fragment="header">
+  <nav class="navbar navbar-expand-lg navbar-light bg-light px-3">
+    <a class="navbar-brand d-flex align-items-center" th:href="@{/admin/categories}">
+      <!-- Ảnh sinh viên: đặt file ở /static/images/student.jpg -->
+      <img th:src="@{/images/student.jpg}" alt="Student"
+	     class="rounded-circle me-2 border"
+	     style="width:72px;height:72px;object-fit:cover;">
+      <span class="fw-semibold">TMDT Admin</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topnav"
+            aria-controls="topnav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="topnav">
+      <div class="navbar-nav ms-3">
+        <a class="nav-link" th:href="@{/admin/categories}">Categories</a>
+        <a class="nav-link" th:href="@{/admin/products}">Products</a>
+      </div>
+
+      <!-- i18n & chào mừng -->
+      <div class="ms-auto d-flex align-items-center gap-2">
+        <span class="text-muted small" th:text="#{iotstar.message.hello}"></span>
+        <a class="small" th:href="@{|?lang=vi|}">VN</a> | <a class="small" th:href="@{|?lang=en|}">EN</a>
+      </div>
+    </div>
+  </nav>
+</div>

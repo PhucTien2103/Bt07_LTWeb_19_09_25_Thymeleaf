@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout-admin.html}">
+
+<section class="row" layout:fragment="content">
+    <div class="col mt-4">
+        <div class="card">
+            <div class="card-header">Search Categories</div>
+            <div class="card-body">
+
+                <div th:if="${message != null}" class="alert alert-primary" role="alert">
+                    <i>[[${message}]]</i>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <form th:action="@{/admin/categories/searchpaginated}">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="name" placeholder="Enter keyword">
+                                <button class="btn btn-outline-primary">Search</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <a class="btn btn-outline-success" th:href="@{/admin/categories/add}">Add New Category</a>
+                    </div>
+                </div>
+
+                <div th:if="${!categoryPage.hasContent()}" class="alert alert-danger">
+                    No Category Found
+                </div>
+
+                <table th:if="${categoryPage.hasContent()}" class="table table-striped">
+                    <thead>
+                    <tr>
+                        <th>Category ID</th>
+                        <th>Category Name</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="category : ${categoryPage.content}">
+                        <td>[[${category.categoryId}]]</td>
+                        <td th:text="${category.name}"></td>
+                        <td>
+                            <a th:href="@{'/admin/categories/edit/' + ${category.categoryId}}" class="btn btn-outline-warning">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                            <a th:href="@{'/admin/categories/delete/' + ${category.categoryId}}" class="btn btn-outline-danger">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <nav th:if="${pageNumbers != null}">
+                    <ul class="pagination justify-content-center">
+                        <li th:each="pageNumber : ${pageNumbers}"
+                            th:class="${pageNumber == categoryPage.number + 1} ? 'page-item active' : 'page-item'">
+                            <a th:href="@{/admin/categories/searchpaginated(name=${name}, size=${categoryPage.size}, page=${pageNumber})}"
+                               class="page-link" th:text="${pageNumber}"></a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+</section>
+</html>
